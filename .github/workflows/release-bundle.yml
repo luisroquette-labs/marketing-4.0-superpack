@@ -13,26 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Clone engines into marketing40/
-        run: |
-          mkdir -p marketing40
-          repos=(
-            "luisroquette/My_LP_Makes_Neil_Proud:my-lp-makes-neil-proud"
-            "luisroquette/My_UTMs_Make_Me_Proud:my-utms-make-me-proud"
-            "luisroquette/My_MailMKT_makes_Neil_Proud:my-mailmkt-makes-neil-proud"
-            "luisroquette/My_Blog_Makes_Neil_Proud:my-blog-makes-neil-proud"
-            "luisroquette/My_Dashboard_Makes_Me_Proud:my-dashboard-makes-me-proud"
-            "luisroquette/claude-seo:claude-seo"
-          )
-          for entry in "${repos[@]}"; do
-            repo="${entry%%:*}"; name="${entry##*:}"
-            git clone --depth 1 "https://github.com/${repo}.git" "marketing40/${name}"
-          done
+      - name: Fetch pinned engines into marketing40/
+        run: python3 scripts/fetch_engines.py engines.lock.json marketing40
 
       - name: Zip the bundle
         run: |
           zip -r marketing-4.0-bundle.zip . \
             -x ".git/*" "marketing40/*/.git/*" "*.zip"
+          unzip -tq marketing-4.0-bundle.zip engines.lock.json
 
       - name: Attach to release
         uses: softprops/action-gh-release@v2
