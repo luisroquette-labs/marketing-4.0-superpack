@@ -1,0 +1,34 @@
+{
+  "engines": [
+    {
+      "name": "my-lp-makes-neil-proud",
+      "repo": "luisroquette/My_LP_Makes_Neil_Proud",
+      "commit": "a4727e544d48868966757c0355ff78556e013886"
+    },
+    {
+      "name": "my-utms-make-me-proud",
+      "repo": "luisroquette/My_UTMs_Make_Me_Proud",
+      "commit": "7c211cbd1991d6d073dd53e0b8fdb6bf634f9107"
+    },
+    {
+      "name": "my-mailmkt-makes-neil-proud",
+      "repo": "luisroquette/My_MailMKT_makes_Neil_Proud",
+      "commit": "d34c05b1617f01faca49b22f6dbe9ba95dba6491"
+    },
+    {
+      "name": "my-blog-makes-neil-proud",
+      "repo": "luisroquette/My_Blog_Makes_Neil_Proud",
+      "commit": "81c8329a7e8b46bdc66580a1f2fca570ea5e45de"
+    },
+    {
+      "name": "my-dashboard-makes-me-proud",
+      "repo": "luisroquette/My_Dashboard_Makes_Me_Proud",
+      "commit": "87c88c735428b8fd27d905814c7c2699bc0c6db3"
+    },
+    {
+      "name": "claude-seo",
+      "repo": "luisroquette/claude-seo",
+      "commit": "09d37c7b66ed3ca9c6efbdb765a805a6c76a8f01"
+    }
+  ]
+}
