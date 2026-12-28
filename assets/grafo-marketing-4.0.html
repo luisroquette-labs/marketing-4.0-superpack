@@ -151,28 +151,16 @@ document.addEventListener('click', e => {
   if (el && el.dataset.nid !== undefined) focusNode(el.dataset.nid);
 });
 
-let hoveredNodeId = null;
-network.on('hoverNode', params => {
-  hoveredNodeId = params.node;
-  container.style.cursor = 'pointer';
-});
-network.on('blurNode', () => {
-  hoveredNodeId = null;
-  container.style.cursor = 'default';
-});
-container.addEventListener('click', () => {
-  if (hoveredNodeId !== null) {
-    showInfo(hoveredNodeId);
-    network.selectNodes([hoveredNodeId]);
-  }
-});
-network.on('click', params => {
-  if (params.nodes.length > 0) {
-    showInfo(params.nodes[0]);
-  } else if (hoveredNodeId === null) {
-    document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
-  }
-});
+network.on('hoverNode', () => { container.style.cursor = 'pointer'; });
+network.on('blurNode', () => { container.style.cursor = 'default'; });
+
+function showSelection() {
+  const [nodeId] = network.getSelectedNodes();
+  if (nodeId !== undefined) showInfo(nodeId);
+  else document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
+}
+network.on('click', showSelection);
+network.on('dragEnd', showSelection);
 
 const searchInput = document.getElementById('search');
 const searchResults = document.getElementById('search-results');
